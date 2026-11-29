@@ -30,7 +30,19 @@ cc := os.getenv_opt('CC') or {
 }
 library_name := $if macos { 'libui2.dylib' } $else $if windows { 'ui2.dll' } $else { 'libui2.so' }
 library := os.join_path(build_dir, library_name)
-module_path := os.dir(root) + '|@vlib'
+// CI checks the repository out as .../ui2/ui2, so using the checkout's parent
+// as -path lets V 0.5.2 qualify `import ui2` to an empty module name. Use a
+// neutral temp directory with a symlink to the checkout instead.
+mods_dir := os.join_path(os.temp_dir(), 'ui2-c-modpath')
+os.mkdir_all(mods_dir)!
+link_path := os.join_path(mods_dir, 'ui2')
+if !os.exists(link_path) {
+	os.symlink(root, link_path)!
+}
+defer {
+	os.rmdir_all(mods_dir) or {}
+}
+module_path := mods_dir + '|@vlib'
 mut command := [@VEXE, '-enable-globals', '-cc', cc, '-gc', 'boehm', '-shared']
 command << args#[2..]
 $if linux {
