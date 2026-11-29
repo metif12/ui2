@@ -1,4 +1,4 @@
-module c
+module ui2_c
 
 import ui2
 

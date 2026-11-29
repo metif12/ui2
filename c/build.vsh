@@ -30,7 +30,7 @@ cc := os.getenv_opt('CC') or {
 }
 library_name := $if macos { 'libui2.dylib' } $else $if windows { 'ui2.dll' } $else { 'libui2.so' }
 library := os.join_path(build_dir, library_name)
-module_path := os.dir(root) + '|@vlib|@vmodules'
+module_path := os.dir(root) + '|@vlib'
 mut command := [@VEXE, '-enable-globals', '-cc', cc, '-gc', 'boehm', '-shared']
 command << args#[2..]
 $if linux {
