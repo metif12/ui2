@@ -11,6 +11,7 @@ $if windows {
 	#include <GL/gl.h>
 } $else $if darwin {
 	#flag -framework OpenGL
+	#include "@DIR/gl_decl.h"
 } $else {
 	#flag -lGL
 	#include <GL/gl.h>
