@@ -1353,6 +1353,12 @@ $if (android || linux || freebsd || openbsd || netbsd || dragonfly || solaris ||
 	// ── Frame & event loop ─────────────────────────────────────────────
 
 	#include "@VMODROOT/ui/sokol_frame_compat.h"
+	// V 0.5.2's sokol has no on-demand hooks. The header declares them as weak
+	// imports; ld64 still needs these symbols marked as allowed-undefined.
+	#flag darwin -Wl,-U,_sapp_set_present_on_demand
+	#flag darwin -Wl,-U,_sapp_request_present
+	#flag darwin -Wl,-U,_sapp_set_frame_deadline_cb
+	#flag darwin -Wl,-U,_sapp_wake
 
 	type FrameDeadlineFn = fn () f64
 	fn C.ui2_sapp_set_present_on_demand(enabled bool) bool
