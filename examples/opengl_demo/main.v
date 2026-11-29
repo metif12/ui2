@@ -3,12 +3,14 @@ import time
 import ui2
 import sokol.gfx
 
-// The example declares every GL entry point it uses itself. Including the
-// system glext.h with GL_GLEXT_PROTOTYPES would redeclare sokol's function
-// pointers and break the build on Windows.
+// The example declares every GL entry point and constant it uses itself.
+// Including the system glext.h with GL_GLEXT_PROTOTYPES would redeclare
+// sokol's function pointers; macOS runners also no longer ship GL/gl.h.
 $if windows {
 	#flag -lopengl32
 	#include <GL/gl.h>
+} $else $if darwin {
+	#flag -framework OpenGL
 } $else {
 	#flag -lGL
 	#include <GL/gl.h>
